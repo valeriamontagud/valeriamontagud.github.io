@@ -146,6 +146,14 @@ html.capa-abierta, html.capa-abierta body { overflow: hidden; }
   .herramientas { --lado: 62px; }
   .ficha { border-radius: 14px; font-size: 11px; }
   .cesta { width: 70%; }
+  /* en móvil las 4 categorías no caben una debajo de otra: van en 2 columnas, con logos más pequeños */
+  .herr-escena { height: 100svh; min-height: 520px; padding-top: 84px; }
+  .herramientas { --lado: 42px; }
+  .herr-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 6px 10px; }
+  .herr-cat h3 { font-size: 20px; }
+  .herr-fichas { gap: 28px 14px; padding-bottom: 18px; }
+  .ficha.con-icono { padding: 3px; }
+  .ficha.con-icono .ficha-nombre { font-size: 9px; letter-spacing: .02em; max-width: calc(var(--lado) + 18px); top: calc(100% + 4px); }
 }
 
 /* capa donde se abre la página de cada proyecto */
