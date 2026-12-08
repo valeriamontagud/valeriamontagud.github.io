@@ -1,0 +1,121 @@
+/* ============================================================
+   SOBRE MÍ · tablón de corcho (foto real) con marco de madera
+   Todo va clavado con chinchetas reales (media/elementos/web/chincheta_*.webp)
+   ============================================================ */
+:root {
+  --papel: #F8F4EA; --mesa: #F8F4EA; --choco: #3E2A1F; --noche: #2B1D16;
+  --azul: #A9C8EC; --pistacho: #C5CC6A; --mantequilla: #F6E7A1; --rosa: #F4B8C8; --crema: #F5EEDC;
+  --suave: #8A7262;
+  --sombra: 3px 8px 14px rgba(43,29,22,.32), 0 1px 2px rgba(43,29,22,.25);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--mesa); color: var(--choco); font-family: ui-monospace, Menlo, monospace; font-size: 14px; }
+.serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+
+.arriba { display: flex; justify-content: space-between; padding: 20px 32px; font-size: 12px; letter-spacing: .1em; }
+.arriba a { color: inherit; text-decoration: none; } .arriba a:hover { text-decoration: underline; }
+
+/* ---- el tablón: textura de corcho + marco de madera de la foto ---- */
+.mesa { display: flex; justify-content: center; padding: 6px 40px 60px; }
+.corcho {
+  position: relative; width: min(1120px, 100%); padding: 64px 70px 70px;
+  background: url(../media/elementos/web/corcho.webp) center / 900px auto repeat;
+  border: 22px solid #C98E52;
+  border-image: url(../media/elementos/web/corcho_marco.webp) 20 stretch;
+  box-shadow: 0 22px 44px rgba(43,29,22,.25), inset 0 0 26px rgba(43,29,22,.35);
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px;
+}
+.col { position: relative; z-index: 1; }
+
+/* ---- chinchetas reales ---- */
+.pin {
+  position: absolute; z-index: 3; top: -20px; left: 50%; width: 34px; height: 42px; margin-left: -17px;
+  background: url(../media/elementos/web/chincheta_roja.webp) center / contain no-repeat;
+  filter: drop-shadow(2px 4px 2px rgba(43,29,22,.35)); pointer-events: none;
+}
+.pin.plata { background-image: url(../media/elementos/web/chincheta_plata.webp); }
+.pin.negra { background-image: url(../media/elementos/web/chincheta_negra.webp); }
+.pin.rosa { background-image: url(../media/elementos/web/chincheta_rosa.webp); }
+.pin.turquesa { background-image: url(../media/elementos/web/chincheta_turquesa.webp); }
+
+/* ---- decoración: parches y estrellas ---- */
+.decos { position: absolute; inset: 0; pointer-events: none; }
+.deco { position: absolute; height: auto; transform: rotate(var(--giro, 0deg)); filter: drop-shadow(2px 4px 3px rgba(43,29,22,.35)); }
+
+/* ---- carnet de socia ---- */
+.carnet > .pin { left: 42%; }
+.carnet { background: var(--crema); border-radius: 12px; transform: rotate(-1.5deg); box-shadow: var(--sombra); position: relative; }
+.carnet .banda { background: var(--azul); padding: 10px 18px; display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .14em; border-radius: 12px 12px 0 0; }
+.carnet .cuerpo { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 18px 18px 40px; }
+.carnet img { width: 150px; height: 188px; object-fit: cover; border-radius: 4px; display: block; filter: saturate(.92); }
+.carnet dl { margin: 0; display: grid; gap: 7px; }
+.carnet dt { font-size: 10px; letter-spacing: .14em; color: var(--suave); text-transform: uppercase; }
+.carnet dd { margin: 0 0 2px; font-size: 13px; }
+.carnet h1 { font-size: 34px; line-height: 1; margin: 0 0 6px; }
+.firma { font-family: 'Caveat', cursive; font-size: 30px; position: absolute; right: 24px; bottom: 10px; transform: rotate(-4deg); }
+.sello {
+  position: absolute; left: 118px; bottom: 14px; width: 74px; height: 74px; border-radius: 50%;
+  border: 2px solid #8E3A22; color: #8E3A22; display: flex; align-items: center; justify-content: center; text-align: center;
+  font-size: 9px; letter-spacing: .1em; line-height: 1.3; transform: rotate(-14deg); opacity: .75;
+}
+
+/* ---- la presentación, en una hoja de libreta ---- */
+.nota {
+  position: relative; margin: 48px 0 0 18px; width: min(400px, 100%); padding: 26px 28px 24px 40px; transform: rotate(1.2deg);
+  background-color: #FDFBF5;
+  background-image: linear-gradient(90deg, transparent 26px, rgba(214,120,120,.45) 26px 27px, transparent 27px),
+                    repeating-linear-gradient(transparent 0 31px, rgba(110,150,200,.3) 31px 32px);
+  box-shadow: var(--sombra);
+}
+.bio { font-size: clamp(22px, 2.2vw, 28px); line-height: 32px; margin: 0; }
+.bio i { color: #8E3A22; }
+
+/* ---- contacto: etiquetas de cartón ---- */
+.contacto { display: flex; flex-wrap: wrap; gap: 26px 18px; margin-top: 44px; }
+.contacto a {
+  position: relative; font: inherit; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; text-decoration: none;
+  color: var(--choco); background: #E3C9A0; padding: 16px 20px 12px; box-shadow: var(--sombra);
+  transition: transform .2s, background .2s;
+}
+.contacto a .pin { top: -16px; width: 26px; height: 32px; margin-left: -13px; }
+.contacto a:nth-child(1) { transform: rotate(-3deg); } .contacto a:nth-child(2) { transform: rotate(2deg); }
+.contacto a.cv { background: var(--choco); color: var(--papel); transform: rotate(-1deg); }
+.contacto a:hover { transform: rotate(0) translateY(-3px); background: var(--mantequilla); color: var(--choco); }
+
+/* ---- polaroid ---- */
+.pol { background: #FDFCF8; padding: 12px 12px 50px; width: min(330px, 100%); margin: 0 0 0 auto; position: relative; transform: rotate(2.5deg); box-shadow: var(--sombra); }
+.pol img { width: 100%; display: block; }
+.pol figcaption { position: absolute; bottom: 10px; left: 16px; font-family: 'Caveat', cursive; font-size: 24px; }
+
+/* ---- pósits ---- */
+.postit { position: relative; z-index: 2; width: 160px; font-family: 'Caveat', cursive; font-size: 22px; line-height: 1.05; padding: 18px 14px 12px; min-height: 104px; background: var(--c); box-shadow: var(--sombra); }
+.postit b { display: block; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 22px; }
+.postit.solo { margin: 60px 0 0 40px; transform: rotate(-3deg); }
+
+/* ---- recuerdos: fila de abajo, cada foto con su pósit pegado en una esquina ---- */
+.recuerdos { grid-column: 1 / -1; position: relative; z-index: 1; display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 40px; align-items: start; margin-top: 6px; }
+.recuerdo { position: relative; }
+.pol.mini { width: 100%; margin: 0; padding: 10px 10px 42px; }
+.pol.mini figcaption { font-size: 21px; bottom: 8px; left: 14px; }
+.recuerdo .postit { position: absolute; right: -14px; bottom: -34px; width: 150px; }
+.recuerdo:nth-child(1) .pol { transform: rotate(-1.5deg); } .recuerdo:nth-child(1) .postit { transform: rotate(4deg); }
+.recuerdo:nth-child(2) .pol { transform: rotate(2deg); margin-top: 26px; } .recuerdo:nth-child(2) .postit { transform: rotate(-3deg); }
+.recuerdo:nth-child(3) .pol { transform: rotate(-2.5deg); margin-top: 8px; } .recuerdo:nth-child(3) .postit { transform: rotate(3deg); }
+.recuerdo:nth-child(1) .pol img { aspect-ratio: 61 / 59; object-fit: cover; }
+.recuerdo:nth-child(2) .pol img { aspect-ratio: 4 / 5; object-fit: cover; }
+.recuerdo:nth-child(3) .pol img { aspect-ratio: 1; object-fit: cover; }
+
+@media (max-width: 880px) {
+  .mesa { padding: 10px 10px 40px; }
+  .corcho { grid-template-columns: 1fr; padding: 44px 22px 40px; gap: 50px; border-width: 14px; }
+  .carnet .cuerpo { grid-template-columns: 110px 1fr; } .carnet img { width: 110px; height: 138px; }
+  .sello { left: 80px; width: 60px; height: 60px; font-size: 8px; }
+  .nota { margin-left: 0; }
+  .carnet .banda span:last-child { display: none; }
+  .pol { margin: 0 auto; }
+  .recuerdos { grid-template-columns: 1fr; gap: 70px; }
+  .postit.solo { margin: 40px auto 0; }
+  .recuerdo .postit { right: -6px; width: 140px; }
+  .pol.mini { width: 86%; }
+  .deco { width: 56px !important; } .deco:nth-child(n+5):nth-child(-n+7) { display: none; }
+}

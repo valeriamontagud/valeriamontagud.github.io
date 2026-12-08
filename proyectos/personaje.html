@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nº03 · Del boceto al 3D · Valeria Montagud</title>
+<!-- Página del proyecto Nº03 (plantilla libro: cuaderno de diseño). Los textos se cambian aquí; el diseño, en css/proyecto.css -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/proyecto.css">
+<script type="importmap">
+  { "imports": { "three": "../js/vendor/three.module.js", "three/addons/": "../js/vendor/addons/" } }
+</script>
+</head>
+<body>
+<div class="top"><a href="../index.html" id="volver">← LA COLECCIÓN</a><span>VALERIA MONTAGUD</span><span>Nº03 / 09</span></div>
+
+<div class="mesa"><main class="libro">
+  <!-- marcapáginas: una pestaña por fase -->
+  <nav class="pest" aria-label="Fases">
+    <button style="--c:var(--crema)" data-fase="boceto" class="activa">boceto</button>
+    <button style="--c:var(--mant)" data-fase="entintado">tinta</button>
+    <button style="--c:var(--rosa)" data-fase="color">color</button>
+    <button style="--c:var(--azul)" data-fase="modelo">3D</button>
+  </nav>
+
+  <div class="pliego">
+    <!-- página izquierda: el texto -->
+    <section class="pag izq">
+      <div class="lab">Nº03 · Del boceto al 3D · diseño de personaje</div>
+      <h1 class="serif">De una hoja en blanco <i>a una guerrera en 3D</i></h1>
+      <p class="libro-intro">El personaje parte de cuatro ideas: mitología griega, estilo cómic, guerrera y un toque de fantasía. Con referencias visuales fui dando forma a su aspecto.</p>
+      <div class="lab libro-contexto">Asignatura de Diseño Gráfico · 2024</div>
+
+      <!-- el texto de cada fase: data-fase coincide con la pestaña -->
+      <div class="fases">
+        <article class="fase activa" data-fase="boceto">
+          <div class="fase-num">01 / 04</div>
+          <h2 class="serif">Boceto</h2>
+          <p>La pose, las proporciones y cada pieza de la armadura: aquí se decide quién es.</p>
+          <div class="fase-herr">GIMP</div>
+        </article>
+        <article class="fase" data-fase="entintado">
+          <div class="fase-num">02 / 04</div>
+          <h2 class="serif">Entintado</h2>
+          <p>Línea limpia sobre el boceto: decido qué se queda y le doy peso al contorno.</p>
+          <div class="fase-herr">GIMP</div>
+        </article>
+        <article class="fase" data-fase="color">
+          <div class="fase-num">03 / 04</div>
+          <h2 class="serif">Color</h2>
+          <p>Colores planos, luces y brillos metálicos: el dorado y el turquesa que luego pasarán al 3D.</p>
+          <div class="fase-herr">GIMP</div>
+        </article>
+        <article class="fase" data-fase="modelo">
+          <div class="fase-num">04 / 04</div>
+          <h2 class="serif">Modelado 3D</h2>
+          <p>Modelada en Blender pieza a pieza a partir de la lámina, y después con un esqueleto propio para poder moverla.</p>
+          <div class="fase-herr">Blender · modelado por piezas con subdivisión · rig de 18 huesos</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- página derecha: la lámina pegada -->
+    <section class="pag der">
+      <div class="lamina">
+        <img class="capa activa" data-fase="boceto" src="../media/personaje/web/boceto.webp" alt="Boceto digital de la guerrera">
+        <img class="capa" data-fase="entintado" src="../media/personaje/web/entintado.webp" alt="La guerrera entintada" loading="lazy">
+        <img class="capa" data-fase="color" src="../media/personaje/web/pintura.webp" alt="La guerrera coloreada" loading="lazy">
+        <div class="capa visor" data-fase="modelo">
+          <img class="visor-poster" src="../media/personaje/web/render_34.webp" alt="Render 3D de la guerrera" loading="lazy">
+          <div class="visor-botones">
+            <button class="activo" data-material="color">color</button><button data-material="gris">gris</button>
+          </div>
+          <span class="hand visor-nota">arrastra para girarla ↻</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="libro-pie">
+    <a href="navidad.html">← Nº02 · Deseos de Navidad</a>
+    <a href="tracking.html">Nº04 · Postproducción y tracking →</a>
+  </footer>
+</main></div>
+
+<script type="module">
+// ---- cambiar de fase con los marcapáginas ----
+const fases = ['boceto', 'entintado', 'color', 'modelo'];
+let visorListo = null;
+function mostrar(fase) {
+  document.querySelectorAll('[data-fase]').forEach(el => el.classList.toggle('activa', el.dataset.fase === fase));
+  if (fase === 'modelo') { visorListo ??= iniciarVisor(); visorListo.then(v => v.encender()); }
+  else visorListo?.then(v => v.apagar());
+}
+document.querySelectorAll('.pest button').forEach(b => b.addEventListener('click', () => mostrar(b.dataset.fase)));
+// personaje.html#modelo abre directamente esa fase
+if (fases.includes(location.hash.slice(1))) mostrar(location.hash.slice(1));
+addEventListener('keydown', e => {   // flechas: pasar de fase como si pasaras página
+  const i = fases.indexOf(document.querySelector('.pest .activa').dataset.fase);
+  if (e.key === 'ArrowRight' && i < fases.length - 1) mostrar(fases[i + 1]);
+  if (e.key === 'ArrowLeft' && i > 0) mostrar(fases[i - 1]);
+});
+
+// ---- visor 3D: se carga solo al abrir la pestaña 3D ----
+async function iniciarVisor() {
+  const THREE = await import('three');
+  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+  const { DRACOLoader } = await import('three/addons/loaders/DRACOLoader.js');
+  const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+  const caja = document.querySelector('.visor');
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  caja.prepend(renderer.domElement);
+  const escena = new THREE.Scene();
+  const camara = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
+  escena.add(new THREE.HemisphereLight(0xfff8ec, 0x6b5a4a, 1.6));
+  const clave = new THREE.DirectionalLight(0xffffff, 2.2); clave.position.set(2, 3, 4); escena.add(clave);
+  const contra = new THREE.DirectionalLight(0xa9c8ec, 1.4); contra.position.set(-3, 2, -3); escena.add(contra);
+  const controles = new OrbitControls(camara, renderer.domElement);
+  Object.assign(controles, { enableDamping: true, enablePan: false, autoRotate: true, autoRotateSpeed: 1.2 });
+
+  const draco = new DRACOLoader().setDecoderPath('../js/vendor/addons/libs/draco/gltf/');
+  const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync('../media/personaje/web/modelo.glb');
+  const modelo = gltf.scene; escena.add(modelo);
+  // encuadre: centra el modelo y ajusta la distancia a su altura
+  const bb = new THREE.Box3().setFromObject(modelo), c = bb.getCenter(new THREE.Vector3()), alto = bb.max.y - bb.min.y;
+  controles.target.copy(c);
+  camara.position.set(c.x, c.y + alto * 0.05, c.z + alto * 2.3);
+  Object.assign(controles, { minDistance: alto * 1.8, maxDistance: alto * 3.5 });
+  // materiales: color original o gris (clay)
+  const originales = new Map(), gris = new THREE.MeshStandardMaterial({ color: 0xd9d3c9, roughness: 0.75, side: THREE.DoubleSide });
+  modelo.traverse(o => { if (o.isMesh) originales.set(o, o.material); });
+  caja.querySelectorAll('[data-material]').forEach(b => b.addEventListener('click', () => {
+    caja.querySelectorAll('[data-material]').forEach(x => x.classList.toggle('activo', x === b));
+    originales.forEach((m, o) => { o.material = b.dataset.material === 'gris' ? gris : m; });
+  }));
+  controles.addEventListener('start', () => { controles.autoRotate = false; });
+  caja.classList.add('cargado');
+
+  let encendido = false;
+  const ajustar = () => { const r = caja.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camara.aspect = r.width / r.height; camara.updateProjectionMatrix(); };
+  new ResizeObserver(ajustar).observe(caja);
+  const bucle = () => { if (!encendido) return; controles.update(); renderer.render(escena, camara); requestAnimationFrame(bucle); };
+  return { encender() { if (!encendido) { encendido = true; ajustar(); bucle(); } }, apagar() { encendido = false; } };
+}
+
+// ---- volver a la estantería ----
+const enEstanteria = window.parent !== window;
+const volver = () => { if (enEstanteria) parent.postMessage('volver', '*'); else location.href = '../index.html'; };
+document.getElementById('volver').addEventListener('click', e => { e.preventDefault(); volver(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') volver(); });
+</script>
+<script src="../js/sonido.js"></script>
+<script src="../js/pagina.js"></script>
+</body>
+</html>

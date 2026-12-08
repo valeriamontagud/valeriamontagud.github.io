@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nº07 · Multiversal · Valeria Montagud</title>
+<!-- Página del proyecto Nº07 (plantilla cuaderno de espiral). Los textos se cambian aquí; el diseño, en css/proyecto.css -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/proyecto.css">
+</head>
+<body>
+<div class="top"><a href="../index.html" id="volver">← LA COLECCIÓN</a><span>VALERIA MONTAGUD</span><span>Nº07 / 09</span></div>
+
+<div class="mesa"><main class="cuaderno">
+  <div class="espiral" aria-hidden="true"></div>
+  <nav class="pest" aria-label="Partes"><button style="--c:var(--crema)" data-web="memoria">I · memoria</button><button style="--c:var(--crema)" data-web="simulacion">II · simulación</button></nav>
+
+  <div class="hoja-rayada">
+    <div class="lab">Nº07 · Multiversal · UX/UI · Plataformas de Streaming · 2025</div>
+    <h1 class="serif">¿Y si el streaming se ordenara <i>por universos?</i></h1>
+    <p class="contexto-cuaderno">Cada franquicia es un planeta, y dentro está todo lo suyo. Pruébala aquí mismo.</p>
+
+    <!-- la web, abierta dentro de la página: los botones cambian entre la memoria y la simulación -->
+    <div class="pantalla-web">
+      <div class="pw-barra">
+        <span class="pw-puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+        <button class="activo" data-web="memoria">Memoria</button><button data-web="simulacion">Simulación</button>
+        <a class="pw-abrir" href="https://mcarber.github.io/Streaming/" target="_blank" rel="noopener">abrir en otra pestaña ↗</a>
+      </div>
+      <iframe src="https://mcarber.github.io/Streaming/" title="Multiversal: memoria del proyecto" loading="lazy" allow="autoplay; fullscreen"></iframe>
+    </div>
+
+    <div class="pie">
+      <span class="lab">Con Marta Carrión y Paula Segura</span>
+      <span class="pie-nav"><a class="serif" href="etsit.html">← Nº06 · ETSIT</a><a class="serif" href="asturias.html">Nº08 · Asturias →</a></span>
+    </div>
+  </div>
+</main></div>
+
+<script>
+// cambiar entre la memoria y la simulación (un clic)
+const WEBS = {
+  memoria: { url: "https://mcarber.github.io/Streaming/", titulo: "Multiversal: memoria del proyecto" },
+  simulacion: { url: "https://mcarber.github.io/Streaming/simulacion/index.html", titulo: "Multiversal: simulación de la plataforma" },
+};
+const marco = document.querySelector(".pantalla-web iframe"), abrir = document.querySelector(".pw-abrir");
+document.querySelectorAll("[data-web]").forEach(b => b.addEventListener("click", () => {
+  const w = WEBS[b.dataset.web];
+  if (marco.src !== w.url) { marco.src = w.url; marco.title = w.titulo; abrir.href = w.url; }
+  document.querySelectorAll("[data-web]").forEach(x => x.classList.toggle("activo", x.dataset.web === b.dataset.web));
+}));
+// volver a la estantería: si la página está abierta dentro de la estantería, se lo dice; si no, navega
+const enEstanteria = window.parent !== window;
+const volver = () => { if (enEstanteria) parent.postMessage('volver', '*'); else location.href = '../index.html'; };
+document.getElementById('volver').addEventListener('click', e => { e.preventDefault(); volver(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') volver(); });
+</script>
+<script src="../js/sonido.js"></script>
+<script src="../js/pagina.js"></script>
+</body>
+</html>

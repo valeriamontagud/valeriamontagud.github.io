@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JATOPO</title>
+<!-- Arranque del juego (Unity WebGL, exportado desde jatopo_act/JATOPO con Unity 6000.0.85f2).
+     El juego llena el recuadro manteniendo la proporción 16:9. -->
+<style>
+  html,body{margin:0;height:100%;background:#2A140A;overflow:hidden}
+  #caja{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  #unity-canvas{display:block;background:#2A140A;max-width:100%;max-height:100%;aspect-ratio:16/9;width:100%;height:auto;outline:none}
+  @media (min-aspect-ratio:16/9){#unity-canvas{width:auto;height:100%}}
+  #carga{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#F6D58A;font:600 16px/1.2 system-ui,sans-serif;letter-spacing:.08em}
+  #barra{width:min(320px,60%);height:12px;border-radius:8px;background:#4A2615;border:2px solid #E2B45A;overflow:hidden}
+  #relleno{height:100%;width:0;background:#C8282E;transition:width .2s}
+  #error{display:none;color:#FFF8E8;text-align:center;padding:20px;font:15px/1.4 system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div id="caja"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
+<div id="carga"><span>CARGANDO LA COCINA…</span><div id="barra"><div id="relleno"></div></div></div>
+<div id="error"></div>
+<script src="Build/jatopo.loader.js"></script>
+<script>
+  const canvas = document.querySelector('#unity-canvas');
+  createUnityInstance(canvas, {
+    dataUrl: 'Build/jatopo.data.unityweb',
+    frameworkUrl: 'Build/jatopo.framework.js.unityweb',
+    codeUrl: 'Build/jatopo.wasm.unityweb',
+    streamingAssetsUrl: 'StreamingAssets',
+    companyName: 'DefaultCompany', productName: 'JATOPO', productVersion: '1.0',
+  }, (p) => { document.querySelector('#relleno').style.width = (p * 100) + '%'; })
+  .then(() => { document.querySelector('#carga').remove(); canvas.focus(); })
+  .catch((m) => { document.querySelector('#carga').remove(); const e = document.querySelector('#error'); e.style.display = 'block'; e.textContent = 'No se ha podido cargar el juego: ' + m; });
+</script>
+</body>
+</html>

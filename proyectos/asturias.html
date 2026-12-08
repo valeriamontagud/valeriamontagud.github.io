@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nº08 · Asturias · Valeria Montagud</title>
+<!-- Página del proyecto Nº08: el portfolio de fotografía como presentación (21 diapositivas del PDF).
+     Las imágenes están en media/asturias/web/ (diapo_01…21 y sus miniaturas mini_01…21). -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&family=Oswald:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/proyecto.css">
+</head>
+<body>
+<div class="top"><a href="../index.html" id="volver">← LA COLECCIÓN</a><span>VALERIA MONTAGUD</span><span>Nº08 / 09</span></div>
+
+<div class="mesa"><main class="libro-verde">
+  <header class="lv-cab">
+    <span class="lab">Nº08 · Asturias · portfolio de fotografía</span>
+    <span class="lab lv-contador" aria-live="polite">1 / 21</span>
+  </header>
+
+  <!-- la presentación: flechas, teclado, deslizar o miniaturas -->
+  <div class="diapos" tabindex="0" aria-label="Presentación: usa las flechas para pasar de diapositiva">
+    <div class="diapos-pista"></div>
+    <button class="diapos-flecha atras" aria-label="Diapositiva anterior">‹</button>
+    <button class="diapos-flecha alante" aria-label="Diapositiva siguiente">›</button>
+  </div>
+  <div class="minis" aria-label="Todas las diapositivas"></div>
+
+  <footer class="lv-pie">
+    <a href="multiversal.html">← Nº07 · Multiversal</a>
+    <a href="jatopo.html">Nº09 · JATOPO →</a>
+  </footer>
+</main></div>
+
+<script>
+const TOTAL = 21, RUTA = '../media/asturias/web/';
+const pista = document.querySelector('.diapos-pista'), minis = document.querySelector('.minis'), contador = document.querySelector('.lv-contador');
+const n2 = i => String(i).padStart(2, '0');
+for (let i = 1; i <= TOTAL; i++) {
+  const img = new Image(); img.src = `${RUTA}diapo_${n2(i)}.webp`; img.alt = `Diapositiva ${i} de ${TOTAL}`; img.draggable = false; img.loading = i <= 2 ? 'eager' : 'lazy';
+  pista.appendChild(img);
+  const b = document.createElement('button'); b.innerHTML = `<img src="${RUTA}mini_${n2(i)}.webp" alt="" loading="lazy">`; b.setAttribute('aria-label', `Ir a la diapositiva ${i}`);
+  b.addEventListener('click', () => ir(i - 1)); minis.appendChild(b);
+}
+let actual = 0;
+function ir(n) {
+  actual = Math.max(0, Math.min(TOTAL - 1, n));
+  pista.style.transform = `translateX(${-actual * 100}%)`;
+  contador.textContent = `${actual + 1} / ${TOTAL}`;
+  minis.querySelectorAll('button').forEach((b, i) => b.classList.toggle('activo', i === actual));
+  minis.children[actual].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  document.querySelector('.atras').disabled = actual === 0; document.querySelector('.alante').disabled = actual === TOTAL - 1;
+}
+document.querySelector('.atras').addEventListener('click', () => ir(actual - 1));
+document.querySelector('.alante').addEventListener('click', () => ir(actual + 1));
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') ir(actual + 1); if (e.key === 'ArrowLeft') ir(actual - 1); });
+let x0 = null;
+pista.addEventListener('pointerdown', e => { x0 = e.clientX; });
+addEventListener('pointerup', e => { if (x0 === null) return; const d = e.clientX - x0; if (Math.abs(d) > 40) ir(actual + (d < 0 ? 1 : -1)); x0 = null; });
+ir(0);
+// la rueda del ratón mueve la tira de negativo a los lados
+minis.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { minis.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+
+// volver a la estantería: si la página está abierta dentro de la estantería, se lo dice; si no, navega
+const enEstanteria = window.parent !== window;
+const volver = () => { if (enEstanteria) parent.postMessage('volver', '*'); else location.href = '../index.html'; };
+document.getElementById('volver').addEventListener('click', e => { e.preventDefault(); volver(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') volver(); });
+</script>
+<script src="../js/sonido.js"></script>
+<script src="../js/pagina.js"></script>
+</body>
+</html>

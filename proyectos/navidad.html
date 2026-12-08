@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nº02 · Deseos de Navidad · Valeria Montagud</title>
+<!-- Página del proyecto Nº02 (plantilla VHS: funda de cinta). Los textos se cambian aquí; el diseño, en css/proyecto.css -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&family=Oswald:wght@400;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/proyecto.css">
+</head>
+<body>
+<div class="top"><a href="../index.html" id="volver">← LA COLECCIÓN</a><span>VALERIA MONTAGUD</span><span>Nº02 / 09</span></div>
+
+<div class="mesa"><main class="funda">
+  <header class="funda-cab">
+    <span class="funda-num">Nº02</span>
+    <span class="franja" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="funda-tipo">VÍDEO · T-120</span>
+  </header>
+
+  <!-- título y aviso de auriculares, antes del vídeo -->
+  <div class="funda-arriba">
+    <h1 class="serif">¿Qué le pides <i>a la Navidad?</i></h1>
+    <p class="aviso-auriculares"><b>Audio binaural</b><span>escúchalo con auriculares, si puedes: te dirán sus deseos al oído.</span></p>
+  </div>
+
+  <div class="funda-cuerpo horizontal">
+    <!-- el reproductor. --ratio es la proporción del vídeo: 9/16 vertical, 16/9 horizontal -->
+    <div class="pantalla" style="--ratio:16/9">
+      <!-- el vídeo está en YouTube (oculto). data-youtube es el código del enlace youtu.be/XXXX -->
+      <img class="poster" src="../media/navidad/poster.jpg" alt="Una chica susurra su deseo de Navidad al oído de una cabeza binaural">
+      <div class="yt" data-youtube="VaaKOB1DSH4"></div>
+      <button class="play" aria-label="Reproducir el vídeo">
+        <span class="osd arriba">▶ PLAY</span>
+        <span class="osd abajo">SP&nbsp;0:00:00</span>
+        <span class="osd fecha">DIC '25</span>
+      </button>
+      <span class="banda" aria-hidden="true"></span>
+    </div>
+
+    <div class="funda-texto">
+      <div class="funda-sub">Deseos de Navidad · vídeo · creatividad · audio binaural</div>
+      <p class="funda-intro">Proyecto para la asignatura de Equipos Multimedia. Partimos de una herramienta de clase, una cabeza binaural, y construimos la historia a su alrededor: la gente le susurra su deseo al oído y tú lo escuchas como si te lo contaran a ti.</p>
+      <div class="funda-equipo">Con Paula Segura y Marta Carrión</div>
+
+      <!-- ficha técnica con el estilo de la etiqueta del lomo -->
+      <div class="etiqueta">
+        <div class="etiqueta-tit">Mi parte <em>'25</em></div>
+        <dl>
+          <div><dt>Rol</dt><dd>idea, guion, grabación y edición de audio</dd></div>
+          <div><dt>Formato</dt><dd>horizontal · 5:39</dd></div>
+          <div><dt>Material</dt><dd>cámara y cabeza binaural</dd></div>
+          <div><dt>Edición</dt><dd>CapCut (vídeo) y Audacity (audio)</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <footer class="funda-pie">
+    <a href="imagin.html">← Nº01 · imagin</a>
+    <a href="personaje.html">Nº03 · Personaje →</a>
+  </footer>
+</main></div>
+
+<script>
+// reproductor: al pulsar, desaparecen los efectos y se carga el vídeo de YouTube en la pantalla
+const pantalla = document.querySelector('.pantalla');
+const yt = pantalla.querySelector('.yt');
+pantalla.querySelector('.play').addEventListener('click', () => {
+  // abierta como archivo (sin Live Server) YouTube no deja insertar el vídeo: se abre en YouTube
+  if (location.protocol === 'file:') { window.open(`https://youtu.be/${yt.dataset.youtube}`, '_blank'); return; }
+  const marco = document.createElement('iframe');
+  marco.src = `https://www.youtube.com/embed/${yt.dataset.youtube}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}`;
+  marco.title = 'Deseos de Navidad';
+  marco.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  marco.referrerPolicy = 'strict-origin-when-cross-origin';
+  marco.allowFullscreen = true;
+  yt.appendChild(marco);
+  pantalla.classList.add('reproduciendo');
+});
+// volver a la estantería: si la página está abierta dentro de la estantería, se lo dice; si no, navega
+const enEstanteria = window.parent !== window;
+const volver = () => { if (enEstanteria) parent.postMessage('volver', '*'); else location.href = '../index.html'; };
+document.getElementById('volver').addEventListener('click', e => { e.preventDefault(); volver(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') volver(); });
+</script>
+<script src="../js/sonido.js"></script>
+<script src="../js/pagina.js"></script>
+</body>
+</html>

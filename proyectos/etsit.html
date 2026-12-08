@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nº06 · ETSIT UPV · Valeria Montagud</title>
+<!-- Página del proyecto Nº06 (plantilla archivador). Los textos se cambian aquí; el diseño, en css/proyecto.css -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&family=Oswald:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/proyecto.css">
+</head>
+<body>
+<div class="top"><a href="../index.html" id="volver">← LA COLECCIÓN</a><span>VALERIA MONTAGUD</span><span>Nº06 / 09</span></div>
+
+<div class="mesa"><main>
+  <div class="agujeros" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <nav class="pest" aria-label="Propuestas"><button style="--c:var(--azul)" data-open="p-web">rediseño web</button><button style="--c:var(--rosa)" data-open="p-campana">campaña</button></nav>
+  <div class="lab">Nº06 · ETSIT UPV · prácticas en la Subdirección de Relaciones con la Empresa</div>
+  <h1 class="serif">¿Cómo se explica un trámite <i>para que nadie se pierda?</i></h1>
+  <p class="contexto">Mis prácticas consisten en entender cómo se generan y se tramitan los convenios de prácticas, desde el lado del estudiante y desde el de la empresa. La web era poco intuitiva y los alumnos llegaban con muchas dudas, así que propuse rediseñarla.</p>
+  <div class="sub lab"><span>Prácticas desde octubre de 2026</span><span>UX/UI · vídeo · HTML, CSS y CapCut</span></div>
+
+  <div class="props props-dos">
+    <button class="prop" data-tab="rediseño web" style="--c:var(--azul)" data-open="p-web">
+      <span class="sello">hecho por mí</span>
+      <div class="img"><img src="../media/etsit/web/despues_portada.webp" alt=""></div>
+      <h2 class="serif">Rediseño de la web</h2>
+      <div class="lab">De tablas interminables a una sola pantalla</div>
+      <div class="ver">Ver el antes y el después</div>
+    </button>
+    <button class="prop" data-tab="campaña" style="--c:var(--rosa)" data-open="p-campana">
+      <span class="sello">hecho por mí</span>
+      <div class="img"><img src="../media/etsit/web/campana_web_portada.webp" alt="" style="object-position:top"></div>
+      <h2 class="serif">¡Telecomunícate!</h2>
+      <div class="lab">Una campaña para que la escuela se cuente a sí misma</div>
+      <div class="ver">Ver la campaña</div>
+    </button>
+  </div>
+
+  <div class="pie">
+    <span class="lab">Propuesta aprobada · pendiente de publicar</span>
+    <span class="pie-nav"><a class="serif" href="veterinaria.html" style="color:#FBF7EE">← Nº05 · Clínica</a><a class="serif" href="multiversal.html" style="color:#FBF7EE">Nº07 · Multiversal →</a></span>
+  </div>
+</main></div>
+
+<!-- hoja del rediseño -->
+<div class="panel" id="p-web"><div class="hoja">
+  <button class="cerrar" aria-label="Cerrar">✕</button>
+  <div class="lab">Propuesta 1 · rediseño de la web de prácticas · HTML y CSS</div>
+  <h3 class="serif">Lo importante, a la primera</h3>
+  <p class="una">Antes, plazos y horas estaban repartidos en tablas larguísimas por curso, y había que bajar mucho para encontrar lo tuyo. Ahora cabe en una pantalla. También cambié los colores y las tipografías para que fueran los de la identidad de la UPV.</p>
+
+  <!-- comparación: una pestaña por página de la web -->
+  <div class="compara-tabs" role="tablist">
+    <button class="activo" data-pag="portada">Portada</button><button data-pag="estudiante">Zona estudiantes</button><button data-pag="empresa">Zona empresas</button>
+  </div>
+  <div class="compara activa" data-pag="portada">
+    <figure><figcaption>Antes</figcaption><div class="barra" aria-hidden="true"><i></i><i></i><i></i></div><div class="navegador"><img src="../media/etsit/web/antes_portada_1.webp" alt="Web antigua: portada con botones y plazos en bloques largos" loading="lazy"></div><p class="hand nota-compara">las fechas y las horas, en varias pantallas de tablas por curso</p></figure>
+    <figure><figcaption>Después</figcaption><div class="barra" aria-hidden="true"><i></i><i></i><i></i></div><div class="navegador"><img src="../media/etsit/web/despues_portada.webp" alt="Rediseño: portada con los tres puntos clave y el plazo destacado" loading="lazy"></div><p class="hand nota-compara">lo importante, en la primera pantalla</p></figure>
+  </div>
+  <div class="compara" data-pag="estudiante">
+    <figure><figcaption>Antes</figcaption><div class="barra" aria-hidden="true"><i></i><i></i><i></i></div><div class="navegador"><img src="../media/etsit/web/antes_estudiante_2.webp" alt="Web antigua: generar convenio antes de encontrar la práctica" loading="lazy"></div><p class="hand nota-compara">Pasos en bloques muy grandes, había que hacer mucho scroll</p></figure>
+    <figure><figcaption>Después</figcaption><div class="barra" aria-hidden="true"><i></i><i></i><i></i></div><div class="navegador"><img src="../media/etsit/web/despues_estudiante_pasos.webp" alt="Rediseño: tu práctica paso a paso, en 7 pasos" loading="lazy"></div><p class="hand nota-compara">7 pasos en orden y se ven de un vistazo, con los plazos arriba</p></figure>
+  </div>
+  <div class="compara" data-pag="empresa">
+    <figure><figcaption>Antes</figcaption><div class="barra" aria-hidden="true"><i></i><i></i><i></i></div><div class="navegador"><img src="../media/etsit/web/antes_empresa.webp" alt="Web antigua: zona empresas con dos bloques y un botón de tramitar en cada uno" loading="lazy"></div><p class="hand nota-compara">dos botones de «tramitar», sin explicar el proceso</p></figure>
+    <figure><figcaption>Después</figcaption><div class="barra" aria-hidden="true"><i></i><i></i><i></i></div><div class="navegador"><img src="../media/etsit/web/despues_empresa_como.webp" alt="Rediseño: cómo funciona, en 4 pasos para la empresa" loading="lazy"></div><p class="hand nota-compara">el proceso en 4 pasos, igual que el del estudiante</p></figure>
+  </div>
+</div></div>
+
+<!-- hoja de la campaña: se completa cuando estén el vídeo, la web y el cartel -->
+<div class="panel" id="p-campana"><div class="hoja osc">
+  <button class="cerrar" aria-label="Cerrar">✕</button>
+  <div class="lab">Propuesta 2 · campaña · vídeo (CapCut), web (HTML y CSS) y cartel míos</div>
+  <h3 class="serif">¡Telecomunícate!</h3>
+  <p class="una">Alumnos y profesores se graban con el móvil delante del cartel, en el hall de la ETSIT, y le cuentan algo a toda la escuela: una anécdota, un mensaje, una declaración o un «gracias». Los vídeos se publican en las stories de Instagram y TikTok de la escuela.</p>
+
+  <!-- las tres piezas de la campaña -->
+  <div class="piezas">
+    <figure class="pieza">
+      <figcaption>01 · el vídeo</figcaption>
+      <div class="movil-web"><video src="../media/etsit/web/campana_video.mp4" poster="../media/etsit/web/campana_video_poster.jpg" controls playsinline preload="metadata"></video></div>
+      <p class="pieza-nota hand">con Elena Pinilla, mi tutora de prácticas</p>
+    </figure>
+    <figure class="pieza">
+      <figcaption>02 · la web de las bases</figcaption>
+      <div class="movil-web"><div class="movil-web-pantalla"><img src="../media/etsit/web/campana_web_movil.webp" alt="Web de la campaña Telecomunícate: bases de participación, cómo participar, requisitos y dudas" loading="lazy"></div></div>
+      <a class="pieza-enlace" href="https://telecomunicate.github.io/" target="_blank" rel="noopener">Abrir la web ↗</a>
+    </figure>
+    <figure class="pieza">
+      <figcaption>03 · el cartel con QR</figcaption>
+      <img class="pieza-cartel" src="../media/etsit/web/campana_cartel.webp" alt="Cartel A4 de Telecomunícate: cómo participar en 4 pasos, requisitos y QR a las bases completas" loading="lazy">
+    </figure>
+  </div>
+</div></div>
+
+<script>
+const open = id => { const p = document.getElementById(id); p.classList.add('open'); p.querySelectorAll('video[autoplay]').forEach(v => v.play().catch(()=>{})); p.querySelector('.cerrar').focus(); };
+const close = () => document.querySelectorAll('.panel.open').forEach(p => { p.classList.remove('open'); p.querySelectorAll('video').forEach(v => v.pause()); });
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => open(b.dataset.open)));
+document.querySelectorAll('.panel').forEach(p => p.addEventListener('click', e => { if (e.target === p || e.target.classList.contains('cerrar')) close(); }));
+// pestañas de la comparación
+document.querySelectorAll('.compara-tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.compara-tabs button').forEach(x => x.classList.toggle('activo', x === b));
+  document.querySelectorAll('.compara').forEach(c => c.classList.toggle('activa', c.dataset.pag === b.dataset.pag));
+}));
+// volver a la estantería: si la página está abierta dentro de la estantería, se lo dice; si no, navega
+const enEstanteria = window.parent !== window;
+const volver = () => { if (enEstanteria) parent.postMessage('volver', '*'); else location.href = '../index.html'; };
+document.getElementById('volver').addEventListener('click', e => { e.preventDefault(); volver(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (document.querySelector('.panel.open')) close(); else volver(); } });
+</script>
+<script src="../js/sonido.js"></script>
+<script src="../js/pagina.js"></script>
+</body>
+</html>

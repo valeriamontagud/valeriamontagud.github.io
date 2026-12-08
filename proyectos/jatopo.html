@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nº09 · JATOPO · Valeria Montagud</title>
+<!-- Página del proyecto Nº09 (caja de juego). Tipografías del juego: Shojumaru y Mochiy Pop One.
+     Cuando exista la versión web del juego (Unity WebGL) en media/jatopo/webgl/index.html, el botón JUGAR la carga en la pantalla. -->
+<link href="https://fonts.googleapis.com/css2?family=Shojumaru&family=Mochiy+Pop+One&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/proyecto.css">
+</head>
+<body>
+<div class="top"><a href="../index.html" id="volver">← LA COLECCIÓN</a><span>VALERIA MONTAGUD</span><span>Nº09 / 09</span></div>
+
+<div class="mesa"><main class="caja-juego">
+  <div class="cj-lomo" aria-hidden="true"><span>JATOPO</span><small>Nº09</small></div>
+
+  <header class="cj-cab">
+    <div class="cj-etiqueta">¡Caza el topo! · minijuego de sushi · Unity</div>
+    <h1>JATOPO</h1>
+    <p class="cj-lema">Atrapa los ingredientes para el sushi perfecto</p>
+  </header>
+
+  <!-- cómo lo hicimos: tres tarjetas cortas -->
+  <section class="cj-como">
+    <article class="cj-tarjeta">
+      <h2>4 personas, 8 días</h2>
+      <p>Lo hicimos en Unity del 10 al 18 de noviembre de 2026, con un GDD y un diagrama de Gantt para repartirnos el trabajo.</p>
+    </article>
+    <article class="cj-tarjeta">
+      <h2>Cómo se juega</h2>
+      <p>Atrapa solo lo que pide la receta. Lo incorrecto o podrido resta 3 s; el wasabi y la soja suman 3 s. Tres recetas, hasta tres estrellas.</p>
+    </article>
+    <article class="cj-tarjeta mia">
+      <h2>Mi parte</h2>
+      <p>El temporizador, las penalizaciones y los potenciadores; el escenario y las animaciones; y los efectos de sonido.</p>
+    </article>
+  </section>
+
+  <!-- la pantalla principal del juego: JUGAR la carga aquí mismo -->
+  <section class="cj-pantalla-caja">
+    <div class="cj-pantalla">
+      <img class="cj-portada" src="../media/jatopo/web/pantalla_principal.webp" alt="Pantalla principal de JATOPO: botones Jugar, Niveles y Salir, con la abuela y el cocinero">
+      <button class="cj-jugar" aria-label="Jugar a JATOPO">▶ JUGAR</button>
+      <div class="cj-aviso" hidden><b>¡Casi listo!</b><span>La versión para jugar en el navegador está en camino.</span></div>
+    </div>
+    <p class="hand cj-nota">se juega con el ratón: haz clic en los ingredientes</p>
+  </section>
+
+  <footer class="cj-pie">
+    <span>Con Sara Pueyo, Iris Ferragud y Ángela Martínez</span>
+    <a href="asturias.html">← Nº08 · Asturias</a>
+  </footer>
+</main></div>
+
+<script>
+// JUGAR: si existe la versión web del juego, se carga en la pantalla; si no, avisa
+const pantalla = document.querySelector('.cj-pantalla');
+const JUEGO = '../media/jatopo/webgl/index.html';
+// en móviles y tabletas el juego no está preparado: se avisa en lugar de cargarlo.
+// Si funciona bien en el móvil, cambia true por false.
+const SOLO_ORDENADOR = true;
+document.querySelector('.cj-jugar').addEventListener('click', async () => {
+  if (SOLO_ORDENADOR && matchMedia('(hover: none)').matches) {
+    const av = pantalla.querySelector('.cj-aviso');
+    av.innerHTML = '<b>Juégalo en un ordenador</b><span>JATOPO está pensado para jugar con el ratón.</span>'; av.hidden = false; return;
+  }
+  let hay = false;
+  try { hay = (await fetch(JUEGO, { method: 'HEAD' })).ok; } catch (_) {}
+  if (!hay) { pantalla.querySelector('.cj-aviso').hidden = false; return; }
+  const marco = document.createElement('iframe');
+  marco.src = JUEGO; marco.title = 'JATOPO'; marco.allow = 'autoplay; fullscreen'; marco.allowFullscreen = true;
+  pantalla.appendChild(marco); pantalla.classList.add('jugando'); marco.focus();
+});
+// volver a la estantería: si la página está abierta dentro de la estantería, se lo dice; si no, navega
+const enEstanteria = window.parent !== window;
+const volver = () => { if (enEstanteria) parent.postMessage('volver', '*'); else location.href = '../index.html'; };
+document.getElementById('volver').addEventListener('click', e => { e.preventDefault(); volver(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !pantalla.classList.contains('jugando')) volver(); });
+</script>
+<script src="../js/sonido.js"></script>
+<script src="../js/pagina.js"></script>
+</body>
+</html>

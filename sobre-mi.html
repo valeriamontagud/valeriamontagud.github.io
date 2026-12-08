@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre mí · Valeria Montagud</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&family=Oswald:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/sobre-mi.css">
+  <!-- Página «Sobre mí»: un tablón de corcho con todo clavado con chinchetas.
+       Los textos se cambian aquí; el diseño, en css/sobre-mi.css.
+       Chinchetas: class="pin" + roja / plata / negra / rosa / turquesa.
+       Decoración (parches y estrellas): <img class="deco"> con su posición en style (left/top en % del corcho, ancho y giro). -->
+</head>
+<body>
+  <div class="arriba"><a href="index.html" id="volver">← LA COLECCIÓN</a><span>VALERIA MONTAGUD</span><span>SOBRE MÍ</span></div>
+
+  <div class="mesa">
+    <main class="corcho">
+      <!-- decoración: parches y estrellas cosidos o clavados al corcho -->
+      <div class="decos" aria-hidden="true">
+        <img class="deco" src="media/elementos/web/parche_13.webp" alt="" style="left:-1.5%;top:-2.5%;width:96px;--giro:-12deg">
+        <img class="deco" src="media/elementos/web/estrella_07.webp" alt="" style="left:44%;top:3%;width:58px;--giro:14deg">
+        <img class="deco" src="media/elementos/web/parche_02.webp" alt="" style="left:47%;top:46%;width:72px;--giro:8deg">
+        <img class="deco" src="media/elementos/web/estrella_11.webp" alt="" style="left:51%;top:56%;width:38px;--giro:-20deg">
+        <img class="deco" src="media/elementos/web/parche_17.webp" alt="" style="left:72%;top:42%;width:100px;--giro:-8deg">
+        <img class="deco" src="media/elementos/web/estrella_17.webp" alt="" style="left:93%;top:2%;width:62px;--giro:18deg">
+        <img class="deco" src="media/elementos/web/parche_12.webp" alt="" style="left:88%;top:52%;width:96px;--giro:4deg">
+        <img class="deco" src="media/elementos/web/estrella_16.webp" alt="" style="left:0.5%;top:58%;width:60px;--giro:-16deg">
+        <img class="deco" src="media/elementos/web/parche_08.webp" alt="" style="left:92%;top:88%;width:82px;--giro:10deg">
+      </div>
+
+      <!-- columna izquierda: carnet, presentación y contacto -->
+      <section class="col">
+        <div class="carnet">
+          <i class="pin roja"></i>
+          <div class="banda"><span>CARNET DE SOCIA</span><span>LA COLECCIÓN PERSONAL</span></div>
+          <div class="cuerpo">
+            <img src="media/sobre-mi/carnet.jpg" alt="Foto de Valeria Montagud">
+            <div>
+              <h1 class="serif">Valeria Montagud Ribes</h1>
+              <dl>
+                <dt>Estudios</dt><dd>Tecnología Digital y Multimedia · UPV</dd>
+                <dt>Promoción</dt><dd>2027 · último curso</dd>
+                <dt>Base</dt><dd>Valencia</dd>
+                <dt>Busca</dt><dd>prácticas y primer empleo</dd>
+              </dl>
+            </div>
+          </div>
+          <div class="sello">SOCIA<br>Nº 001<br>2026</div>
+          <span class="firma">Valeria</span>
+        </div>
+
+        <div class="nota">
+          <i class="pin negra"></i>
+<p class="bio serif">Conecto la <i>tecnología con el arte y el diseño.</i> Creo interfaces claras, hago vídeos que se ven hasta el final y siempre pienso en el usuario al otro lado de la pantalla.</p>        </div>
+
+        <!-- contacto: etiquetas de cartón clavadas -->
+        <div class="contacto">
+          <a href="mailto:valeriamontagud@gmail.com"><i class="pin turquesa"></i>Email</a>
+          <a href="https://www.linkedin.com/in/valeria-montagud-689b082a0" target="_blank" rel="noopener"><i class="pin rosa"></i>LinkedIn</a>
+          <a class="cv" href="media/cv/Valeria_Montagud_CV.pdf" download><i class="pin roja"></i>Descargar CV ↓</a>
+        </div>
+      </section>
+
+      <!-- columna derecha: foto en acción y pósits -->
+      <section class="col">
+        <figure class="pol"><i class="pin plata"></i>
+          <img src="media/sobre-mi/zenit.jpg" alt="Valeria haciendo una foto con una cámara Zenit analógica">
+          <figcaption>siempre con una cámara cerca</figcaption>
+        </figure>
+
+        <div class="postit solo" style="--c:var(--pistacho)"><i class="pin negra"></i><b>IAESTE</b>delegada en la ETSIT</div>
+      </section>
+
+      <!-- fila de abajo: recuerdos, cada foto con su pósit pegado encima -->
+      <section class="recuerdos">
+        <div class="recuerdo ancho">
+          <figure class="pol mini"><i class="pin roja"></i>
+            <img src="media/sobre-mi/caixabank.webp" alt="Valeria con su equipo y sus mentoras en CaixaBank">
+            <figcaption>equipo y mentoras</figcaption>
+          </figure>
+          <div class="postit" style="--c:var(--mantequilla)"><b>2.º premio</b>reto CaixaBank · Emplea UPV</div>
+        </div>
+        <div class="recuerdo">
+          <figure class="pol mini"><i class="pin plata"></i>
+            <img src="media/sobre-mi/graduacion.webp" alt="Valeria con toga y birrete en su graduación en Estados Unidos">
+            <figcaption>graduación</figcaption>
+          </figure>
+          <div class="postit" style="--c:var(--azul)"><b>Inglés C1</b>un año de instituto en Wisconsin</div>
+        </div>
+        <div class="recuerdo">
+          <figure class="pol mini"><i class="pin turquesa"></i>
+            <img src="media/sobre-mi/piano.webp" alt="Valeria de pequeña sentada al piano">
+            <figcaption>de pequeña</figcaption>
+          </figure>
+          <div class="postit" style="--c:var(--rosa)"><b>Piano</b>grado profesional</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // volver a la estantería: si está abierta dentro de la estantería se lo dice; si no, navega
+    const enEstanteria = window.parent !== window;
+    const volver = () => { if (enEstanteria) parent.postMessage('volver', '*'); else location.href = 'index.html'; };
+    document.getElementById('volver').addEventListener('click', (e) => { e.preventDefault(); volver(); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') volver(); });
+  </script>
+<script src="js/sonido.js"></script>
+<script src="js/pagina.js"></script>
+</body>
+</html>

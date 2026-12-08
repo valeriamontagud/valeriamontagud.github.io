@@ -1,0 +1,67 @@
+# ============================================================
+# Lo que NO se sube a GitHub (originales pesados o privados).
+# La web solo usa las versiones ligeras de las carpetas web/.
+# ============================================================
+
+# notas internas del proyecto (no son públicas)
+CLAUDE.md
+
+# archivos de trabajo
+*.blend
+*.blend1
+*.mov
+*.docx
+*.psd
+Thumbs.db
+.DS_Store
+.vscode/
+
+# media: solo se sube lo que usa la web
+/media/*
+!/media/cv/
+!/media/texturas/
+!/media/videos/
+!/media/tracking/
+
+!/media/asturias/
+/media/asturias/*
+!/media/asturias/web/
+
+!/media/elementos/
+/media/elementos/*
+!/media/elementos/web/
+
+!/media/etsit/
+/media/etsit/*
+!/media/etsit/web/
+
+!/media/herramientas/
+/media/herramientas/*
+!/media/herramientas/web/
+
+!/media/jatopo/
+/media/jatopo/*
+!/media/jatopo/web/
+!/media/jatopo/webgl/
+
+!/media/personaje/
+/media/personaje/*
+!/media/personaje/web/
+
+!/media/veterinaria/
+/media/veterinaria/*
+!/media/veterinaria/web/
+
+!/media/multiversal/
+/media/multiversal/*
+!/media/multiversal/web/
+
+!/media/navidad/
+/media/navidad/*
+!/media/navidad/poster.jpg
+
+!/media/imagin/
+/media/imagin/premio/image*
+
+!/media/sobre-mi/
+/media/sobre-mi/image*

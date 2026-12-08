@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La colección personal · Valeria Montagud</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&family=Oswald:wght@500;600&family=Inter:wght@500&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Three.js (3D) está copiado en js/vendor para que funcione sin depender de otra web -->
+  <script type="importmap">
+    { "imports": { "three": "./js/vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <header class="cabecera">
+    <span></span>
+    <span class="cab-der">
+      <!-- índice: cada enlace baja a su sección (js/indice.js marca en cuál estás) -->
+      <nav class="indice" id="indice" aria-label="Índice">
+        <button class="indice-boton" id="indice-boton" aria-expanded="false" aria-controls="indice-lista">ÍNDICE</button>
+        <span class="indice-lista" id="indice-lista">
+          <a href="#sobre-mi">SOBRE MÍ</a>
+          <a href="#coleccion">COLECCIÓN</a>
+          <a href="#herramientas">HERRAMIENTAS</a>
+          <a href="#contacto">CONTACTO</a>
+        </span>
+      </nav>
+      <button class="boton-sonido" id="boton-sonido" aria-pressed="false" title="Activar o silenciar los sonidos" aria-label="Sonido">♪</button>
+    </span>
+  </header>
+
+  <!-- portada: al bajar, el nombre viaja a la esquina de arriba (js/portada.js) -->
+  <section class="portada">
+    <div class="portada-hueco" data-para="titulo" aria-hidden="true"></div>
+    <div class="portada-hueco" data-para="nombre" aria-hidden="true"></div>
+    <div class="portada-bajar">la colección ↓</div>
+  </section>
+  <div class="portada-titulo viajero" id="titulo">Portfolio</div>
+  <h1 class="nombre viajero" id="nombre">Valeria Montagud Ribes</h1>
+
+  <!-- presentación: antes de la colección. La foto y el enlace abren «Sobre mí» encima (js/estanteria.js).
+       La foto recortada es media/sobre-mi/valeria_recortada.webp -->
+  <section class="presentacion" id="sobre-mi">
+    <a class="presenta-foto" id="presentacion-foto" href="sobre-mi.html" aria-label="Sobre mí"><img src="media/sobre-mi/valeria_recortada.webp" alt="Valeria Montagud sonriendo"></a>
+    <div class="presenta-texto">
+      <div class="subtitulo">[ TECNOLOGÍA DIGITAL Y MULTIMEDIA · UPV ]</div>
+      <h2 class="presenta-tit">¡Hola! <i>Soy Valeria</i></h2>
+      <p class="bio serif">Conecto la <i>tecnología con el arte y el diseño.</i> Creo interfaces claras, hago vídeos que se ven hasta el final y siempre pienso en el usuario al otro lado de la pantalla.</p>
+      <a class="presenta-mas" id="presentacion-sobre-mi" href="sobre-mi.html">conóceme un poco más →</a>
+    </div>
+  </section>
+
+  <span class="ancla" id="coleccion" aria-hidden="true"></span>
+  <h2 class="titulo">La colección <i>personal</i></h2>
+  <div class="subtitulo">[ 9 PROYECTOS · VÍDEO · MARKETING · UX/UI · 3D · FOTO ]</div>
+
+  <!-- aquí se dibuja la estantería en 3D -->
+  <div id="escena"></div>
+  <!-- ayuda: el texto cambia si la pantalla es táctil (js/estanteria.js) -->
+  <div id="info"><span class="pista"><span class="pista-texto">Pasa el ratón por los objetos y pulsa uno para abrirlo</span></span></div>
+
+  <!-- caja de herramientas: al bajar, los programas salen de la caja y se ordenan (js/herramientas.js) -->
+  <section class="herramientas" id="herramientas">
+    <div class="herr-escena">
+      <h2 class="titulo">La caja de <i>herramientas</i></h2>
+      <div class="subtitulo">[ LOS PROGRAMAS CON LOS QUE TRABAJO ]</div>
+      <div class="herr-grid" id="herr-grid"></div>
+      <!-- la cesta (vista desde arriba): para cambiarla, usa cesta_metal.webp o cesta_rosa.webp -->
+      <div class="cesta" id="caja" aria-hidden="true">
+        <img class="cesta-img" src="media/elementos/web/cesta_mimbre.webp" alt="">
+        <!-- cosas sueltas en el fondo de la cesta (no salen al hacer scroll) -->
+        <img class="cesta-extra" src="media/elementos/web/pinza_madera.webp" alt="" style="left:20%;top:62%;width:24%;--giro:-18deg">
+        <img class="cesta-extra" src="media/elementos/web/cinta_rosa_rota.webp" alt="" style="left:56%;top:58%;width:26%;--giro:12deg">
+        <img class="cesta-extra" src="media/elementos/web/clip_dorado.webp" alt="" style="left:66%;top:24%;width:7%;--giro:35deg">
+        <img class="cesta-extra" src="media/elementos/web/chincheta_turquesa.webp" alt="" style="left:26%;top:26%;width:8%;--giro:-25deg">
+        <span class="cesta-etiqueta"><span>herramientas</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- final de la web: franja con «¡GRACIAS!» en letra de pantalla de vídeo, contacto y «rebobinar» (vuelve arriba) -->
+  <section class="final" id="contacto">
+    <div class="final-franja">
+      <span class="osd osd-izq" id="osd-estado">■ STOP</span>
+      <span class="osd osd-der">FIN DE LA CINTA</span>
+      <h2 class="final-gracias">¡GRACIAS!</h2>
+      <div class="final-contacto">
+        <a href="https://www.linkedin.com/in/valeria-montagud-689b082a0" target="_blank" rel="noopener">
+          <span class="final-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9h3v10H5zM6.5 4.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10 9h2.9v1.4c.4-.8 1.5-1.6 3-1.6 3.1 0 3.6 2 3.6 4.6V19h-3v-4.9c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v5H10z"/></svg></span>
+          <span>Valeria Montagud</span></a>
+        <a href="mailto:valeriamontagud@gmail.com">
+          <span class="final-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zm2 2v.3l7 4.7 7-4.7V8zm14 2.7-7 4.6-7-4.6V16h14z"/></svg></span>
+          <span>valeriamontagud@gmail.com</span></a>
+        <a href="media/cv/Valeria_Montagud_CV.pdf" download>
+          <span class="final-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zm7 1.5V8h3.5zM11 10v5.2l-2-2-1.2 1.2 4.2 4.2 4.2-4.2-1.2-1.2-2 2V10z"/></svg></span>
+          <span>Descargar CV</span></a>
+      </div>
+    </div>
+    <footer class="pie-web">
+      <span>© 2026 Valeria Montagud Ribes · Valencia</span>
+      <button class="rebobinar" id="rebobinar">◀◀ REBOBINAR</button>
+    </footer>
+  </section>
+
+  <!-- capa en la que se abre cada proyecto -->
+  <div id="proyecto" aria-hidden="true"><iframe title="Proyecto" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+  <div id="aviso">ESTE PROYECTO TODAVÍA NO TIENE PÁGINA</div>
+
+  <script src="js/sonido.js"></script>
+  <script src="js/portada.js"></script>
+  <script src="js/aparecer.js"></script>
+  <script src="js/indice.js"></script>
+  <script src="js/herramientas.js"></script>
+  <script type="module" src="js/estanteria.js"></script>
+</body>
+</html>

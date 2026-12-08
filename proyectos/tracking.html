@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nº04 · Postproducción y tracking · Valeria Montagud</title>
+<!-- Página del proyecto Nº04 (plantilla VHS: funda de cinta, con capítulos y comparador antes/después).
+     Los textos se cambian aquí; el diseño, en css/proyecto.css -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&family=Oswald:wght@400;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/proyecto.css">
+</head>
+<body>
+<div class="top"><a href="../index.html" id="volver">← LA COLECCIÓN</a><span>VALERIA MONTAGUD</span><span>Nº04 / 09</span></div>
+
+<div class="mesa"><main class="funda">
+  <header class="funda-cab">
+    <span class="funda-num">Nº04</span>
+    <span class="franja" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="funda-tipo">VÍDEO · T-120</span>
+  </header>
+
+  <div class="funda-cuerpo horizontal">
+    <!-- comparador: el «después» se ve a la derecha de la línea y el «antes» a la izquierda -->
+    <div class="pantalla comparador" style="--ratio:16/9; --corte:50%">
+      <video class="v-antes" muted loop playsinline preload="auto"></video>
+      <video class="v-despues" muted loop playsinline preload="auto"></video>
+      <span class="osd osd-antes">ANTES</span>
+      <span class="osd osd-despues">DESPUÉS</span>
+      <span class="osd abajo" id="osd-cap">CAP 01</span>
+      <span class="linea" aria-hidden="true"><i></i></span>
+      <input class="deslizador" type="range" min="0" max="100" value="50" step="0.5" aria-label="Comparar antes y después">
+    </div>
+
+    <!-- los 3 capítulos de la cinta, bien visibles debajo del reproductor -->
+    <div class="capitulos">
+      <div class="capitulos-tit">3 prácticas en esta cinta · elige una</div>
+      <div class="capitulos-fila">
+        <button class="activo" data-cap="objeto" data-num="01" data-antes="../media/tracking/objeto_antes.mp4" data-despues="../media/tracking/objeto_despues.mp4" data-poster="../media/tracking/objeto_poster.jpg">
+          <img src="../media/tracking/objeto_poster.jpg" alt=""><span class="cap-num">CAP 01</span><span class="cap-nombre">Tracking de objeto</span>
+        </button>
+        <button data-cap="camara" data-num="02" data-antes="../media/tracking/camara_antes.mp4" data-despues="../media/tracking/camara_despues.mp4" data-poster="../media/tracking/camara_poster.jpg">
+          <img src="../media/tracking/camara_poster.jpg" alt=""><span class="cap-num">CAP 02</span><span class="cap-nombre">Tracking de cámara</span>
+        </button>
+        <button data-cap="punto" data-num="03" data-antes="../media/tracking/punto_antes.mp4" data-despues="../media/tracking/punto_despues.mp4" data-poster="../media/tracking/punto_poster.jpg">
+          <img src="../media/tracking/punto_poster.jpg" alt=""><span class="cap-num">CAP 03</span><span class="cap-nombre">Tracking de punto</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="funda-texto">
+      <h1 class="serif">¿Cómo se pega un objeto 3D <i>a un vídeo real?</i></h1>
+      <div class="funda-sub">Postproducción y tracking · vídeo · 3D</div>
+      <p class="funda-intro">Prácticas de la asignatura de Postproducción Audiovisual (2026): seguir el movimiento de un vídeo grabado y encajar en él elementos que no estaban.</p>
+      <p class="hand nota-cascos">↑ arrastra la línea para ver el antes y el después</p>
+      <div class="funda-equipo">En pareja con Álex Pérez</div>
+
+      <!-- texto de cada capítulo: data-cap coincide con los botones de capítulo -->
+      <div class="caps">
+        <div class="cap activa" data-cap="objeto">
+          <h2 class="serif">Tracking de objeto</h2>
+          <p>La caja se convierte en un coche: sigo sus esquinas para que el modelo 3D se mueva y gire con ella.</p>
+        </div>
+        <div class="cap" data-cap="camara">
+          <h2 class="serif">Tracking de cámara</h2>
+          <p>Reconstruyo el movimiento de la cámara por la nave para que el pollito 3D se quede quieto en el suelo, como si estuviera allí.</p>
+        </div>
+        <div class="cap" data-cap="punto">
+          <h2 class="serif">Tracking de punto</h2>
+          <p>Un solo punto de seguimiento basta para que el muñeco se quede pegado a la mano.</p>
+        </div>
+      </div>
+
+      <!-- ficha técnica con el estilo de la etiqueta del lomo -->
+      <div class="etiqueta">
+        <div class="etiqueta-tit">Mi parte <em>'26</em></div>
+        <dl>
+          <div><dt>Rol</dt><dd>grabación, tracking y composición, en pareja</dd></div>
+          <div><dt>Técnicas</dt><dd>tracking de objeto, de cámara y de punto</dd></div>
+          <div><dt>Programa</dt><dd>Blender (motion tracking)</dd></div>
+          <div><dt>Formato</dt><dd>3 clips cortos, sin sonido</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <footer class="funda-pie">
+    <a href="personaje.html">← Nº03 · Personaje</a>
+    <a href="veterinaria.html">Nº05 · Clínica veterinaria →</a>
+  </footer>
+</main></div>
+
+<script>
+const pantalla = document.querySelector('.comparador');
+const antes = pantalla.querySelector('.v-antes'), despues = pantalla.querySelector('.v-despues');
+const deslizador = pantalla.querySelector('.deslizador');
+
+// la línea: lo que hay a su derecha es el «después»
+deslizador.addEventListener('input', () => pantalla.style.setProperty('--corte', deslizador.value + '%'));
+
+// los dos vídeos van sincronizados: manda el «después» y el «antes» le sigue
+const sincronizar = () => { if (Math.abs(antes.currentTime - despues.currentTime) > 0.05) antes.currentTime = despues.currentTime; };
+despues.addEventListener('timeupdate', sincronizar);
+despues.addEventListener('seeked', sincronizar);
+despues.addEventListener('play', () => antes.play().catch(() => {}));
+despues.addEventListener('pause', () => antes.pause());
+
+// cambiar de capítulo desde el índice
+function capitulo(b) {
+  document.querySelectorAll('.capitulos button').forEach(x => { x.classList.toggle('activo', x === b); x.setAttribute('aria-pressed', x === b); });
+  document.querySelectorAll('.cap').forEach(c => c.classList.toggle('activa', c.dataset.cap === b.dataset.cap));
+  document.getElementById('osd-cap').textContent = 'CAP ' + b.dataset.num;
+  antes.src = b.dataset.antes; despues.src = b.dataset.despues; despues.poster = b.dataset.poster;
+  // solo se reproduce si se ve (no gasta datos en segundo plano)
+  if (visible) { despues.play().catch(() => {}); antes.play().catch(() => {}); }
+}
+document.querySelectorAll('.capitulos button').forEach(b => b.addEventListener('click', () => capitulo(b)));
+
+let visible = false;
+new IntersectionObserver(([e]) => {
+  visible = e.isIntersecting;
+  if (visible) { despues.play().catch(() => {}); antes.play().catch(() => {}); } else { despues.pause(); }
+}).observe(pantalla);
+capitulo(document.querySelector('.capitulos button.activo'));
+
+// volver a la estantería: si la página está abierta dentro de la estantería, se lo dice; si no, navega
+const enEstanteria = window.parent !== window;
+const volver = () => { if (enEstanteria) parent.postMessage('volver', '*'); else location.href = '../index.html'; };
+document.getElementById('volver').addEventListener('click', e => { e.preventDefault(); volver(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') volver(); });
+</script>
+<script src="../js/sonido.js"></script>
+<script src="../js/pagina.js"></script>
+</body>
+</html>
